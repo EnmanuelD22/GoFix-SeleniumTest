@@ -1,18 +1,36 @@
 # Pruebas Selenium de GoFix
 
-Proyecto independiente con .NET 10, NUnit, Selenium WebDriver y ExtentReports. Requiere GoFix en ejecución, SQL Server con catálogos cargados y Chrome instalado; Selenium Manager gestiona el controlador. La suite crea cuatro cuentas nuevas y publica un perfil técnico mediante la interfaz en la base configurada por GoFix. Usa un entorno de pruebas.
+Suite independiente de Selenium WebDriver en C#, NUnit y ExtentReports.
 
-`appsettings.json` define la URL, el navegador y modo headless. Se pueden sobrescribir con `GOFIX_SELENIUM_BASE_URL`, `GOFIX_SELENIUM_BROWSER` (Chrome o Edge) y `GOFIX_SELENIUM_HEADLESS` (true o false). Las contraseñas se generan aleatoriamente en memoria; no se almacenan en el repositorio.
+## Requisitos
+
+- SDK .NET 10 compatible con `global.json` y Chrome instalado (Edge es opcional). Selenium Manager obtiene el controlador.
+- GoFix ejecutándose por HTTPS, con la API y SQL Server accesibles; consulta el README principal.
+- Catálogos de especialidades y sectores cargados en la base. HU-04 necesita al menos dos sectores activos.
+
+La preparación crea cuentas, un perfil técnico publicado y solicitudes **mediante la interfaz**. Estos datos permanecen en la base configurada: usa un entorno de pruebas. Las contraseñas se generan en memoria y no se guardan en el repositorio.
+
+## Configuración y ejecución
+
+`appsettings.json` contiene `BaseUrl` (por defecto `https://localhost:3000`), `Browser` (`Chrome` o `Edge`) y `Headless` (`true` o `false`). Las variables `GOFIX_SELENIUM_BASE_URL`, `GOFIX_SELENIUM_BROWSER` y `GOFIX_SELENIUM_HEADLESS` prevalecen sobre ese archivo.
 
 ```powershell
 dotnet build tests/GoFix.SeleniumTests
-dotnet test tests/GoFix.SeleniumTests --list-tests
-dotnet test tests/GoFix.SeleniumTests --filter "TestCategory=HU-01"
+dotnet test tests/GoFix.SeleniumTests
+dotnet test tests/GoFix.SeleniumTests --filter "TestCategory=HU-02"
 dotnet test tests/GoFix.SeleniumTests --filter "TestCategory=CP-01"
+dotnet test tests/GoFix.SeleniumTests --list-tests
 ```
 
-El reporte se genera en `reports/<fecha-hora>/index.html` y las capturas en `reports/screenshots/<fecha-hora>/`. Cada paso se adjunta al reporte como imagen incrustada. Las ejecuciones temporales están ignoradas; `reports/ejemplo/` puede versionarse manualmente.
+GoFix limita registro e inicio de sesión a **10 peticiones por minuto por IP**. La suite reserva como máximo ocho operaciones por minuto dentro de su proceso y reintenta ante el mensaje 429. Otros procesos en la misma IP comparten la cuota.
+
+El reporte se guarda en `reports/<fecha-hora>/index.html`; las capturas individuales están en `reports/screenshots/<fecha-hora>/` y también se incrustan en el HTML. La copia `reports/ejemplo/` contiene un ejemplo portable. Los reportes pueden incluir datos de prueba: revísalos antes de compartirlos.
 
 ## Limitaciones
 
-La suite incluye HU-01 a HU-05. HU-05 CP-03 comprueba doble confirmación y lista vacía, pero termina con `Assert.Ignore` porque la UI exige fecha futura al crear y modificar: preparar una pendiente con fecha vencida requiere esperar a su vencimiento. NUnit registra el caso completo como omitido. HU-04 añade un segundo sector al perfil técnico de prueba y crea cuatro solicitudes para sus escenarios. HU-03 crea tres clientes adicionales y 23 solicitudes de preparación, más una solicitud que elimina lógicamente. En HU-02 la UI solo ofrece sectores atendidos por el técnico; no permite seleccionar uno fuera de cobertura. Las solicitudes y cuentas creadas permanecen en la base configurada. Los controles con `maxlength` impiden introducir el carácter excedente desde el teclado; la prueba verifica la restricción del navegador. El mensaje 401 es genérico y menciona bloqueo tanto con credenciales incorrectas como con cuenta bloqueada; el caso de bloqueo comprueba además que la contraseña correcta sea rechazada después de cinco fallos. El limitador se coordina dentro del proceso de pruebas; otras aplicaciones que usen la misma IP pueden consumir cuota y activar el reintento ante 429.
+- La eliminación de una solicitud pendiente cuya fecha ya venció no se automatiza: la UI exige una fecha futura y habría que esperar al vencimiento. HU-05 CP-03 verifica el doble clic y el estado vacío.
+- El formulario solo ofrece sectores atendidos por el técnico; no permite elegir otro para una prueba negativa.
+- Los campos con `maxlength` impiden escribir el carácter excedente; las pruebas verifican esa restricción del navegador.
+- Una solicitud ajena o eliminada muestra «La información solicitada ya no está disponible» sin exponer datos.
+- El bloqueo de cuenta usa el mensaje genérico de acceso; se comprueba que también rechaza la contraseña correcta después de cinco fallos.
+- Las pruebas requieren red local, navegador, servicios y catálogos disponibles; usan esperas explícitas y datos únicos.
