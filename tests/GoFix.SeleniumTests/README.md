@@ -34,3 +34,7 @@ El reporte se guarda en `reports/<fecha-hora>/index.html`; las capturas individu
 - Una solicitud ajena o eliminada muestra «La información solicitada ya no está disponible» sin exponer datos.
 - El bloqueo de cuenta usa el mensaje genérico de acceso; se comprueba que también rechaza la contraseña correcta después de cinco fallos.
 - Las pruebas requieren red local, navegador, servicios y catálogos disponibles; usan esperas explícitas y datos únicos.
+
+### Abrir el reporte de ejemplo
+
+GitHub muestra el código de los archivos HTML, no ejecuta el informe en la vista del repositorio. Descarga [reporte-ejemplo.zip](reports/ejemplo/reporte-ejemplo.zip), descomprímelo y abre `index.html` desde la carpeta descomprimida. El ZIP incluye estilos, scripts y capturas para consultarlo sin conexión. También puedes clonar el repositorio y abrir `tests/GoFix.SeleniumTests/reports/ejemplo/index.html`.
