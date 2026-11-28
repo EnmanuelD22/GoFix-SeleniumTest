@@ -13,7 +13,7 @@ public sealed class HU02_CrearSolicitud {
  private void Step(string text,string name)=>Report.Step(driver,text,name);
  private async Task Login(string email) { var page=new LoginPage(driver,settings); page.Open(); page.Fill(email,Accounts.Password); await page.SubmitAsync(); DriverFactory.Wait(driver).Until(d=>!new Uri(d.Url).AbsolutePath.Equals("/acceso")); }
  private void OpenForm() { new TechnicianDetailPage(driver).Open(); new TechnicianDetailPage(driver).Request(); form.WaitForForm(); }
- private void WaitDetail() => DriverFactory.Wait(driver).Until(d=>new Uri(d.Url).AbsolutePath.StartsWith("/solicitudes/"));
+ private void WaitDetail() { DriverFactory.Wait(driver).Until(d=>new Uri(d.Url).AbsolutePath.StartsWith("/solicitudes/")); new RequestDetailPage(driver).Wait(); }
  private void GoList() { driver.Navigate().GoToUrl(settings.BaseUrl.TrimEnd('/')+"/cliente/solicitudes"); DriverFactory.Wait(driver).Until(d=>d.FindElements(By.CssSelector("section[aria-labelledby='lista-title'][aria-busy='false']")).Any()); }
  private int Count() { GoList(); var text=driver.FindElement(By.CssSelector("section[aria-labelledby='lista-title'] [role=status] strong")).Text; return int.Parse(text.Split(' ')[0]); }
  private void Fill(string title,string description,string address) => form.Fill(title,description,address,DateTime.Now.AddDays(3));

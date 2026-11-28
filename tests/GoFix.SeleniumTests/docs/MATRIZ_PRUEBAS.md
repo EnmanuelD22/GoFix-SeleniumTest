@@ -1,23 +1,19 @@
 # Matriz de pruebas
 
-| Historia | Caso | Método |
-|---|---|---|
-| HU-01 | CP-01 acceso y cierre | `HU01_CP01_AccesoYSalida` |
-| HU-01 | CP-02 errores y protección | `HU01_CP02_CredencialesInvalidasYProteccion` |
-| HU-01 | CP-03 límites y bloqueo | `HU01_CP03_LongitudesYBloqueo` |
-
-| HU-02 | CP-01 creación | `HU02_CP01_CrearSolicitudPendiente` |
-| HU-02 | CP-02 validación y permisos | `HU02_CP02_ValidacionYPermisos` |
-| HU-02 | CP-03 límites y doble envío | `HU02_CP03_LimitesYEnvioDuplicado` |
-
-| HU-03 | CP-01 listado y detalle | `HU03_CP01_ListadoYDetalle` |
-| HU-03 | CP-02 privacidad y eliminada | `HU03_CP02_PrivacidadYEliminada` |
-| HU-03 | CP-03 límites y paginación | `HU03_CP03_LimitesYPaginacion` |
-
-| HU-04 | CP-01 edición pendiente | `HU04_CP01_EditarSolicitudPendiente` |
-| HU-04 | CP-02 validación y cancelación | `HU04_CP02_ValidacionesYCancelacion` |
-| HU-04 | CP-03 límites y guardado sin cambios | `HU04_CP03_LimitesYSinCambios` |
-
-| HU-05 | CP-01 eliminación pendiente | `HU05_CP01_EliminarPendiente` |
-| HU-05 | CP-02 conservación y permisos | `HU05_CP02_ConservarYProteger` |
-| HU-05 | CP-03 doble confirmación, última y fecha vencida | `HU05_CP03_DobleConfirmacionYUltima` — omitida parcialmente: fecha vencida no preparable inmediatamente desde UI |
+| Historia | Caso | Método | Qué verifica |
+|---|---|---|---|
+| HU-01 | CP-01 | `HU01_CP01_AccesoYSalida` | Acceso de cliente, ruta protegida y cierre de sesión. |
+| HU-01 | CP-02 | `HU01_CP02_CredencialesInvalidasYProteccion` | Credenciales inválidas, formulario vacío y protección sin sesión. |
+| HU-01 | CP-03 | `HU01_CP03_LongitudesYBloqueo` | Longitudes máximas y bloqueo tras cinco fallos. |
+| HU-02 | CP-01 | `HU02_CP01_CrearSolicitudPendiente` | Alta desde la ficha y presencia en detalle y listado. |
+| HU-02 | CP-02 | `HU02_CP02_ValidacionYPermisos` | Campos obligatorios, fecha pasada, cobertura y permisos. |
+| HU-02 | CP-03 | `HU02_CP03_LimitesYEnvioDuplicado` | Longitudes, espacios y una sola creación ante doble envío. |
+| HU-03 | CP-01 | `HU03_CP01_ListadoYDetalle` | Listado propio, filtro pendiente y detalle. |
+| HU-03 | CP-02 | `HU03_CP02_PrivacidadYEliminada` | Privacidad, filtro vacío y detalle eliminado. |
+| HU-03 | CP-03 | `HU03_CP03_LimitesYPaginacion` | Listados de cero, una y 21 solicitudes. |
+| HU-04 | CP-01 | `HU04_CP01_EditarSolicitudPendiente` | Datos precargados, cambios válidos e historial. |
+| HU-04 | CP-02 | `HU04_CP02_ValidacionesYCancelacion` | Validación, cobertura y protección tras cancelación. |
+| HU-04 | CP-03 | `HU04_CP03_LimitesYSinCambios` | Límites y guardado sin cambios. |
+| HU-05 | CP-01 | `HU05_CP01_EliminarPendiente` | Confirmación y ausencia en listados de cliente y técnico. |
+| HU-05 | CP-02 | `HU05_CP02_ConservarYProteger` | Conservación, cancelación, privacidad y sesión. |
+| HU-05 | CP-03 | `HU05_CP03_DobleConfirmacionYUltima` | Doble confirmación y estado vacío tras eliminar la última. |
