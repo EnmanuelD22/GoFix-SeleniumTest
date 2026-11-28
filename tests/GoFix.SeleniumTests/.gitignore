@@ -1,0 +1,5 @@
+bin/
+obj/
+reports/*
+!reports/ejemplo/
+appsettings.local.json
